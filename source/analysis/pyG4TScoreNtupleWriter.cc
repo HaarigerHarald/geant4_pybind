@@ -3,16 +3,33 @@
 
 #include <G4TScoreNtupleWriter.hh>
 
+#include <G4Version.hh>
+
+#if G4VERSION_NUMBER >= 1150
+#include <tools/wroot/ntuple.hh>
+#include <tools/rroot/ntuple.hh>
+#else
 #include <tools/wroot/ntuple>
 #include <tools/rroot/ntuple>
+#endif
+
 #include <G4RootAnalysisManager.hh>
 #include <G4RootAnalysisReader.hh>
 
+#if G4VERSION_NUMBER >= 1150
+#include <tools/wcsv_ntuple.hh>
+#else
 #include <tools/wcsv_ntuple>
+#endif
+
 #include <G4CsvAnalysisManager.hh>
 #include <G4CsvAnalysisReader.hh>
 
+#if G4VERSION_NUMBER >= 1150
+#include <tools/waxml/ntuple.hh>
+#else
 #include <tools/waxml/ntuple>
+#endif
 #include <G4XmlAnalysisManager.hh>
 #include <G4XmlAnalysisReader.hh>
 

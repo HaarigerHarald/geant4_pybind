@@ -31,6 +31,8 @@
 #include <G4VAuxiliaryTrackInformation.hh>
 #include <G4VProcess.hh>
 
+#include <G4Version.hh>
+
 #include "typecast.hh"
 #include "opaques.hh"
 
@@ -98,7 +100,13 @@ void export_G4Track(py::module &m)
       .def("GetVertexPosition", &G4Track::GetVertexPosition)
       .def("GetVolume", &G4Track::GetVolume, py::return_value_policy::reference)
       .def("GetWeight", &G4Track::GetWeight)
+#if G4VERSION_NUMBER >= 1150
+      .def("IncrementCurrentStepNumber", py::overload_cast<>(&G4Track::IncrementCurrentStepNumber))
+      .def("IncrementCurrentStepNumber", py::overload_cast<const G4int>(&G4Track::IncrementCurrentStepNumber),
+           py::arg("nSteps"))
+#else
       .def("IncrementCurrentStepNumber", &G4Track::IncrementCurrentStepNumber)
+#endif
       .def("IsBelowThreshold", &G4Track::IsBelowThreshold)
       .def("IsGoodForTracking", &G4Track::IsGoodForTracking)
       .def("RemoveAuxiliaryTrackInformation", py::overload_cast<G4int>(&G4Track::RemoveAuxiliaryTrackInformation),

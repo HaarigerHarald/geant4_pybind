@@ -5,9 +5,6 @@
 #include <G4Gamma.hh>
 #include <G4Geantino.hh>
 #include <G4OpticalPhoton.hh>
-#include <G4PhononLong.hh>
-#include <G4PhononTransFast.hh>
-#include <G4PhononTransSlow.hh>
 #include <G4UnknownParticle.hh>
 
 #include "typecast.hh"
@@ -32,8 +29,5 @@ void export_G4Bosons(py::module &m)
    ADD_BOSON(G4Gamma, Gamma);
    ADD_BOSON(G4Geantino, Geantino);
    ADD_BOSON(G4OpticalPhoton, OpticalPhoton);
-   ADD_BOSON_REDUCED(G4PhononLong, Phonon);
-   ADD_BOSON_REDUCED(G4PhononTransFast, Phonon);
-   ADD_BOSON_REDUCED(G4PhononTransSlow, Phonon);
    ADD_BOSON(G4UnknownParticle, UnknownParticle);
 }

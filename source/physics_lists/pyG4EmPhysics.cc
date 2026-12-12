@@ -5,18 +5,10 @@
 #include <G4EmDNAChemistry_option2.hh>
 #include <G4EmDNAChemistry_option3.hh>
 #include <G4EmDNAChemistry.hh>
-#include <G4EmDNAPhysics_option1.hh>
 #include <G4EmDNAPhysics_option2.hh>
-#include <G4EmDNAPhysics_option3.hh>
 #include <G4EmDNAPhysics_option4.hh>
-#include <G4EmDNAPhysics_option5.hh>
 #include <G4EmDNAPhysics_option6.hh>
-#include <G4EmDNAPhysics_option7.hh>
 #include <G4EmDNAPhysics_option8.hh>
-#include <G4EmDNAPhysics_stationary_option2.hh>
-#include <G4EmDNAPhysics_stationary_option4.hh>
-#include <G4EmDNAPhysics_stationary_option6.hh>
-#include <G4EmDNAPhysics_stationary.hh>
 #include <G4EmDNAPhysics.hh>
 #include <G4EmDNAPhysicsActivator.hh>
 #include <G4EmLivermorePhysics.hh>
@@ -52,18 +44,10 @@ void export_G4EmPhysics(py::module &m)
    ADD_EM_PHYSICS(G4EmDNAChemistry_option2);
    ADD_EM_PHYSICS(G4EmDNAChemistry_option3);
    ADD_EM_PHYSICS(G4EmDNAChemistry);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_option1);
    ADD_EM_PHYSICS(G4EmDNAPhysics_option2);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_option3);
    ADD_EM_PHYSICS(G4EmDNAPhysics_option4);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_option5);
    ADD_EM_PHYSICS(G4EmDNAPhysics_option6);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_option7);
    ADD_EM_PHYSICS(G4EmDNAPhysics_option8);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_stationary_option2);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_stationary_option4);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_stationary_option6);
-   ADD_EM_PHYSICS(G4EmDNAPhysics_stationary);
    ADD_EM_PHYSICS(G4EmDNAPhysics);
    ADD_EM_PHYSICS(G4EmDNAPhysicsActivator);
    ADD_EM_PHYSICS(G4EmLivermorePhysics);

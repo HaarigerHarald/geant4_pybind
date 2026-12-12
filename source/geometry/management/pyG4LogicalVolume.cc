@@ -39,12 +39,8 @@ void export_G4LogicalVolume(py::module &m)
       .def("__copy__", [](const G4LVData &self) { return G4LVData(self); })
       .def("__deepcopy__", [](const G4LVData &self, py::dict) { return G4LVData(self); })
       .def("initialize", &G4LVData::initialize)
-      .def_readwrite("fSolid", &G4LVData::fSolid)
       .def_readwrite("fSensitiveDetector", &G4LVData::fSensitiveDetector)
-      .def_readwrite("fFieldManager", &G4LVData::fFieldManager)
-      .def_readwrite("fMaterial", &G4LVData::fMaterial)
-      .def_readwrite("fMass", &G4LVData::fMass)
-      .def_readwrite("fCutsCouple", &G4LVData::fCutsCouple);
+      .def_readwrite("fFieldManager", &G4LVData::fFieldManager);
 
    py::class_<G4LogicalVolume, PyG4LogicalVolume, py::nodelete>(m, "G4LogicalVolume")
 
@@ -125,11 +121,5 @@ void export_G4LogicalVolume(py::module &m)
 
       .def("TerminateWorker", &G4LogicalVolume::TerminateWorker, py::arg("ptrMasterObject"))
       .def("AssignFieldManager", &G4LogicalVolume::AssignFieldManager, py::arg("fldMgr"), py::keep_alive<1, 2>())
-      .def_static("GetSolid_", py::overload_cast<G4LVData &>(&G4LogicalVolume::GetSolid), py::arg("instLVdata"),
-                  py::return_value_policy::reference)
-
-      .def_static("SetSolid_", py::overload_cast<G4LVData &, G4VSolid *>(&G4LogicalVolume::SetSolid),
-                  py::arg("instLVdata"), py::arg("pSolid"))
-
       .def("ChangeDaughtersType", &G4LogicalVolume::ChangeDaughtersType, py::arg("atype"));
 }

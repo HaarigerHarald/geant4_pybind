@@ -93,6 +93,7 @@ void export_modG4tracking(py::module &);
 void export_modG4visualization(py::module &);
 void export_modG4persistency(py::module &);
 void export_modG4analysis(py::module &);
+void cleanup_G4VisExecutive();
 
 PYBIND11_MODULE(geant4_pybind, m)
 {
@@ -127,8 +128,7 @@ PYBIND11_MODULE(geant4_pybind, m)
    py::module_ atexit = py::module_::import("atexit");
    atexit.attr("register")(py::cpp_function([]() {
       py::gil_scoped_release gil_release;
-      G4UImanager           *UImgr = G4UImanager::GetUIpointer();
-      UImgr->SetCoutDestination(0);
+      cleanup_G4VisExecutive();
       delete G4RunManager::GetRunManager();
 
       static G4NullCoutDestination nullcout = G4NullCoutDestination();

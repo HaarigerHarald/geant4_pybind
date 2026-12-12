@@ -11,7 +11,11 @@
 #include <G4PlotManager.hh>
 #include <G4Version.hh>
 
+#if G4VERSION_NUMBER >= 1150
+#include <tools/histo/hmpi.hh>
+#else
 #include <tools/histo/hmpi>
+#endif
 
 #include "typecast.hh"
 #include "opaques.hh"
