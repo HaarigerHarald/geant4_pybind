@@ -971,10 +971,10 @@ Max 2J for sampling of angular correlations         10
 
  The run is 10000 proton of 210 MeV
 
-  --> cumulated edep per run in scoring volume = 534.207 GeV = 8.55894e-08 joule
+  --> cumulated edep per run in scoring volume = 537.15 GeV = 8.60609e-08 joule
   --> mass of scoring volume = 1.7316 kg
 
- Absorbed dose per run in scoring volume = edep/mass = 49.4279 nanoGy ; rms = 461.35 picoGy 
+ Absorbed dose per run in scoring volume = edep/mass = 49.7002 nanoGy ; rms = 461.486 picoGy 
 ------------------------------------------------------------
 
 Graphics systems deleted.
