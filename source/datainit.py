@@ -27,10 +27,10 @@ DATASETS = [
      "md5sum": "54f0ed3995856f02433d42ec96d70bc6"},
 
     {"name": "G4EMLOW",
-     "version": "8.8",
+     "version": "9.0",
      "filename": "G4EMLOW",
      "envvar": "G4LEDATA",
-     "md5sum": "328330009df633f7e9b3a9f445745298"},
+     "md5sum": "be7b5c1c811b879a78be569bcebd0eae"},
 
     {"name": "PhotonEvaporation",
      "version": "6.1.2",
@@ -39,10 +39,10 @@ DATASETS = [
      "md5sum": "d80ba9bdefcf9e23487a26adfa273304"},
 
     {"name": "RadioactiveDecay",
-     "version": "6.1.2",
+     "version": "6.1.4",
      "filename": "G4RadioactiveDecay",
      "envvar": "G4RADIOACTIVEDATA",
-     "md5sum": "20d494f73d4bddabd7fab5c06a58895c"},
+     "md5sum": "c1a07b01b6fbf073fb3e49daa7ccf841"},
 
     {"name": "G4PARTICLEXS",
      "version": "4.2",

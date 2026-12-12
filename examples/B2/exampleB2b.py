@@ -61,8 +61,9 @@ class B2TrackerHit(G4VHit):
             vVisManager.Draw(circle)
 
     def Print(self):
-        print("trackID:", self.fTrackID, "chamberNb:", self.fChamberNb, "Edep:", end=" ")
-        print(G4BestUnit(self.fEdep, "Energy"), "Position:", G4BestUnit(self.fPos, "Length"))
+        print(f"  trackID: {self.fTrackID} chamberNb: {self.fChamberNb}Edep: "
+              f"{format(G4BestUnit(self.fEdep, 'Energy'), '.6g'):>7} Position: "
+              f"{format(G4BestUnit(self.fPos, 'Length'), '.6g'):>7}")
 
 
 class B2HitsCollection(G4VHitsCollection):
@@ -241,7 +242,7 @@ class B2bDetectorConstruction(G4VUserDetectorConstruction):
                       0,                    # copy number
                       self.fCheckOverlaps)  # checking overlaps
 
-        print("Target is", 2*targetLength/cm, "cm of", self.fTargetMaterial.GetName())
+        print(f"Target is {2*targetLength/cm:g} cm of {self.fTargetMaterial.GetName()}")
 
         # Tracker
         positionTracker = G4ThreeVector(0, 0, 0)
@@ -286,9 +287,9 @@ class B2bDetectorConstruction(G4VUserDetectorConstruction):
                           chamberParam,         # The parametrisation
                           self.fCheckOverlaps)  # checking overlaps
 
-        print("There are", self.fNbOfChambers, "chambers in the tracker region.")
-        print("The chambers are", chamberWidth/cm, "cm of", self.fChamberMaterial.GetName())
-        print("The distance between chamber is", chamberSpacing/cm, "cm")
+        print(f"There are {self.fNbOfChambers} chambers in the tracker region.")
+        print(f"The chambers are {chamberWidth/cm:g} cm of {self.fChamberMaterial.GetName()}")
+        print(f"The distance between chamber is {chamberSpacing/cm:g} cm")
 
         # Visualization attributes
         boxVisAtt = G4VisAttributes(G4Colour(1, 1, 1))

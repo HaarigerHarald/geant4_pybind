@@ -7,7 +7,7 @@ on:
       - published
 
 env:
-  GEANT4_GIT_TAG: v11.4.2
+  GEANT4_GIT_TAG: v11.5.0
   GEANT4_SOURCE_DIR: geant4_source
   GEANT4_BUILD_DIR: geant4_build
   GEANT4_INSTALL_DIR: geant4_install
@@ -22,14 +22,14 @@ jobs:
     name: Build SDist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           submodules: true
 
       - name: Build SDist
         run: python setup.py sdist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           path: dist/*.tar.gz
           name: sdist
@@ -53,12 +53,12 @@ jobs:
           ]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           submodules: true
 
       - name: Cache xerces-c install
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         if: runner.os == 'Windows'
         id: xerces-cache
         with:
@@ -66,14 +66,14 @@ jobs:
           key: ${{ env.XERCES_C_GIT_REF }}
 
       - name: Cache Geant4 install
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         if: runner.os == 'Windows'
         id: g4cache
         with:
           path: ${{ github.workspace }}/${{ env.GEANT4_INSTALL_DIR }}
           key: ${{ env.GEANT4_GIT_TAG }}-${{ env.XERCES_C_GIT_REF }}
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: runner.os == 'Windows' && steps.xerces-cache.outputs.cache-hit != 'true'
         with:
           repository: apache/xerces-c
@@ -95,7 +95,7 @@ jobs:
           cmake --build "${{ github.workspace }}/${{ env.XERCES_C_BUILD_DIR }}" --config Release &&
           cmake --build "${{ github.workspace }}/${{ env.XERCES_C_BUILD_DIR }}" --config Release --target install
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: runner.os == 'Windows' && steps.g4cache.outputs.cache-hit != 'true'
         with:
           repository: Geant4/geant4
@@ -148,13 +148,13 @@ jobs:
 
       - name: Cache Geant4 datasets
         if: runner.os != 'Linux'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           key: ${{ env.GEANT4_GIT_TAG }}-datasets
           path: ${{ github.workspace }}/.geant4_pybind
           enableCrossOsArchive: true
 
-      - uses: pypa/cibuildwheel@v3.3.0
+      - uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_ENVIRONMENT_LINUX: CXXFLAGS='-fPIC' CFLAGS='-fPIC'
           CIBW_BEFORE_ALL_LINUX: >
@@ -246,7 +246,7 @@ jobs:
           CIBW_TEST_COMMAND_WINDOWS: python {package}/tests/test_B1.py
           CIBW_ENABLE: pypy
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wheels-${{ matrix.config.os }}-${{ strategy.job-index }}
           path: wheelhouse/*.whl
@@ -258,9 +258,9 @@ jobs:
     if: github.event_name == 'release' && github.event.action == 'published'
 
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true

@@ -8,6 +8,8 @@ class B3DetectorConstruction(G4VUserDetectorConstruction):
     def __init__(self):
         super().__init__()
         self.fCheckOverlaps = True
+        self.fNofCrystals = 32
+        self.fNofRings = 9
         self.DefineMaterials()
 
     def DefineMaterials(self):
@@ -28,8 +30,8 @@ class B3DetectorConstruction(G4VUserDetectorConstruction):
         cryst_dX = 6*cm
         cryst_dY = 6*cm
         cryst_dZ = 3*cm
-        nb_cryst = 32
-        nb_rings = 9
+        nb_cryst = self.fNofCrystals
+        nb_rings = self.fNofRings
 
         dPhi = twopi/nb_cryst
         half_dPhi = 0.5*dPhi
@@ -165,7 +167,7 @@ class B3DetectorConstruction(G4VUserDetectorConstruction):
         cryst = G4MultiFunctionalDetector("crystal")
         G4SDManager.GetSDMpointer().AddNewDetector(cryst)
 
-        primitiv1 = G4PSEnergyDeposit("edep")
+        primitiv1 = G4PSEnergyDeposit3D("edep", 1, self.fNofRings, self.fNofCrystals)
         cryst.RegisterPrimitive(primitiv1)
         self.SetSensitiveDetector("CrystalLV", cryst)
 
@@ -231,15 +233,18 @@ class B3aRunAction(G4UserRunAction):
 
         # Print results
         if self.IsMaster():
+            print()
             print("--------------------End of Global Run-----------------------")
-            print(" The run was", nofEvents, "events", end="")
+            print(f"  The run was {nofEvents} events ", end="")
         else:
+            print()
             print("--------------------End of Local Run------------------------")
-            print(" The run was", nofEvents, partName, end="")
+            print(f"  The run was {nofEvents} {partName}", end="")
 
-        print(", Nb of 'good' e+ annihilations:", self.fGoodEvents)
-        print(" Total dose in patient:", G4BestUnit(self.fSumDose, "Dose"))
+        print(f"; Nb of 'good' e+ annihilations: {self.fGoodEvents}")
+        print(f" Total dose in patient : {format(G4BestUnit(self.fSumDose, 'Dose'), '.6g')}")
         print("------------------------------------------------------------")
+        print()
 
     def CountEvent(self):
         self.fGoodEvents += 1
