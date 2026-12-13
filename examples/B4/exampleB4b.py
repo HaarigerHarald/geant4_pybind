@@ -136,9 +136,8 @@ class B4DetectorConstruction(G4VUserDetectorConstruction):
         # print parameters
         print("")
         print("------------------------------------------------------------")
-        print("---> The calorimeter is", nofLayers, "layers of: [", end="")
-        print(absoThickness/mm, "mm of",  absorberMaterial.GetName(), "+", end="")
-        print(gapThickness/mm, "mm of", gapMaterial.GetName(), "]")
+        print(f"---> The calorimeter is {nofLayers} layers of: [ {absoThickness/mm:g}mm of "
+              f"{absorberMaterial.GetName()} + {gapThickness/mm:g}mm of {gapMaterial.GetName()} ] ")
         print("------------------------------------------------------------")
 
         # Visualization attributes
@@ -253,11 +252,12 @@ class B4bEventAction(G4UserEventAction):
         eventID = event.GetEventID()
         printModulo = G4RunManager.GetRunManager().GetPrintProgress()
         if printModulo > 0 and eventID % printModulo == 0:
-            print("---> End of event:", eventID)
-            print("   Absorber: total energy:", G4BestUnit(runData.fEdep[0], "Energy"), end="")
-            print("       total track length:", G4BestUnit(runData.fTrackLength[0], "Length"))
-            print("        Gap: total energy:", G4BestUnit(runData.fEdep[1], "Energy"), end="")
-            print("       total track length:", G4BestUnit(runData.fTrackLength[1], "Length"))
+            print(f"   Absorber: total energy: {format(G4BestUnit(runData.fEdep[0], 'Energy'), '.6g'):>7}"
+                  f"       total track length: {format(G4BestUnit(runData.fTrackLength[0], 'Length'), '.6g'):>7}")
+            print(f"        Gap: total energy: {format(G4BestUnit(runData.fEdep[1], 'Energy'), '.6g'):>7}"
+                  f"       total track length: {format(G4BestUnit(runData.fTrackLength[1], 'Length'), '.6g'):>7}")
+            print(f"--> End of event {eventID}")
+            print()
 
 
 class B4bSteppingAction(G4UserSteppingAction):
@@ -298,7 +298,6 @@ class B4bRunAction(G4UserRunAction):
 
         # Create analysis manager
         analysisManager = G4AnalysisManager.Instance()
-        print("Using", analysisManager.GetType())
 
         # Create directories
         # analysisManager.SetHistoDirectoryName("histograms")
@@ -309,9 +308,9 @@ class B4bRunAction(G4UserRunAction):
 
         # Book histograms, ntuple
         # Creating histograms
-        analysisManager.CreateH1("Eabs", "Edep in absorber", 100, 0, 800*MeV)
-        analysisManager.CreateH1("Egap", "Edep in gap", 100, 0, 100*MeV)
-        analysisManager.CreateH1("Labs", "trackL in absorber", 100, 0, 1*m)
+        analysisManager.CreateH1("Eabs", "Edep in absorber", 110, 0, 330*MeV)
+        analysisManager.CreateH1("Egap", "Edep in gap", 100, 0, 30*MeV)
+        analysisManager.CreateH1("Labs", "trackL in absorber", 100, 0, 50*cm)
         analysisManager.CreateH1("Lgap", "trackL in gap", 100, 0, 50*cm)
 
         # Creating ntuple
@@ -323,6 +322,8 @@ class B4bRunAction(G4UserRunAction):
         analysisManager.FinishNtuple()
 
     def BeginOfRunAction(self, run):
+        print(f"### Run {run.GetRunID()} start.")
+
         # inform the runManager to save random number seed
         # G4RunManager.GetRunManager().SetRandomNumberStore(True)
 
@@ -332,6 +333,7 @@ class B4bRunAction(G4UserRunAction):
         # Open an output file
         fileName = "B4"
         analysisManager.OpenFile(fileName)
+        print(f"Using {analysisManager.GetType()}")
 
     def EndOfRunAction(self, run):
 
@@ -345,17 +347,10 @@ class B4bRunAction(G4UserRunAction):
             else:
                 print("for the local thread \n")
 
-            print(" EAbs : mean =", G4BestUnit(analysisManager.GetH1(0).mean(), "Energy"), end="")
-            print(" rms =", G4BestUnit(analysisManager.GetH1(0).rms(),  "Energy"))
-
-            print(" EGap : mean =", G4BestUnit(analysisManager.GetH1(1).mean(), "Energy"), end="")
-            print(" rms =", G4BestUnit(analysisManager.GetH1(1).rms(),  "Energy"))
-
-            print(" LAbs : mean = ", G4BestUnit(analysisManager.GetH1(2).mean(), "Length"), end="")
-            print(" rms =", G4BestUnit(analysisManager.GetH1(2).rms(),  "Length"))
-
-            print(" LGap : mean =", G4BestUnit(analysisManager.GetH1(3).mean(), "Length"), end="")
-            print(" rms =", G4BestUnit(analysisManager.GetH1(3).rms(),  "Length"))
+            print(f" EAbs : mean = {format(G4BestUnit(analysisManager.GetH1(0).mean(), 'Energy'), '.6g')}")
+            print(f" EGap : mean = {format(G4BestUnit(analysisManager.GetH1(1).mean(), 'Energy'), '.6g')}")
+            print(f" LAbs : mean = {format(G4BestUnit(analysisManager.GetH1(2).mean(), 'Length'), '.6g')}")
+            print(f" LGap : mean = {format(G4BestUnit(analysisManager.GetH1(3).mean(), 'Length'), '.6g')}")
 
         # save histograms & ntuple
         analysisManager.Write()

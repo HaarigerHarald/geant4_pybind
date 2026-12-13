@@ -172,19 +172,23 @@ class B1RunAction(G4UserRunAction):
         runCondition = ""
         if generatorAction != None and isinstance(generatorAction, B1PrimaryGeneratorAction):
             particleGun = generatorAction.fParticleGun
-            runCondition += particleGun.GetParticleDefinition().GetParticleName() + "(s)"
+            runCondition += particleGun.GetParticleDefinition().GetParticleName()
             runCondition += " of "
             particleEnergy = particleGun.GetParticleEnergy()
-            runCondition += "{:.5g}".format(G4BestUnit(particleEnergy, "Energy"))
+            runCondition += format(G4BestUnit(particleEnergy, "Energy"), ".6g")
 
+        print()
         if self.IsMaster():
             print("--------------------End of Global Run-----------------------")
         else:
             print("--------------------End of Local Run------------------------")
 
-        print(" The run consists of", nofEvents, runCondition)
-        print(" Cumulated dose per run, in scoring volume: ", end="")
-        print("{:.5f} rms = {:.5f}".format(G4BestUnit(dose, "Dose"), G4BestUnit(rmsDose, "Dose")))
+        print(f"\n The run is {nofEvents} {runCondition}\n")
+        print(f"  --> cumulated edep per run in scoring volume = {format(G4BestUnit(edep, 'Energy'), '.6g')} "
+              f"= {edep / joule:.6g} joule")
+        print(f"  --> mass of scoring volume = {format(G4BestUnit(mass, 'Mass'), '.6g')}\n")
+        print(f" Absorbed dose per run in scoring volume = edep/mass = {format(G4BestUnit(dose, 'Dose'), '.6g')}; "
+              f"rms = {format(G4BestUnit(rmsDose, 'Dose'), '.6g')}")
         print("------------------------------------------------------------")
         print("")
 

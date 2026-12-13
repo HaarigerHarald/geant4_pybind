@@ -44,13 +44,15 @@ void export_G4Voxelizer(py::module &m)
       .def("__deepcopy__", [](const G4Voxelizer &self, py::dict) { return G4Voxelizer(self); })
       //.def_static("BinarySearch", &G4Voxelizer::BinarySearch, py::arg("vec"), py::arg("value"))
       .def("Voxelize",
-           py::overload_cast<std::vector<G4VSolid *, std::allocator<G4VSolid *>> &,
-                             std::vector<HepGeom::Transform3D, std::allocator<HepGeom::Transform3D>> &>(
-              &G4Voxelizer::Voxelize),
+           py::overload_cast<std::vector<G4VSolid *> &, std::vector<HepGeom::Transform3D> &>(&G4Voxelizer::Voxelize),
            py::arg("solids"), py::arg("transforms"))
 
-      .def("Voxelize", py::overload_cast<std::vector<G4VFacet *, std::allocator<G4VFacet *>> &>(&G4Voxelizer::Voxelize),
-           py::arg("facets"))
+#if G4VERSION_NUMBER >= 1150
+      .def("Voxelize", py::overload_cast<std::vector<G4VFacet *> &, G4bool>(&G4Voxelizer::Voxelize), py::arg("facets"),
+           py::arg("buildSafetyVoxels") = true)
+#else
+       .def("Voxelize", py::overload_cast<std::vector<G4VFacet *> &>(&G4Voxelizer::Voxelize), py::arg("facets"))
+#endif
 
       .def("DisplayVoxelLimits", &G4Voxelizer::DisplayVoxelLimits)
       .def("DisplayBoundaries", py::overload_cast<>(&G4Voxelizer::DisplayBoundaries))
@@ -104,7 +106,14 @@ void export_G4Voxelizer(py::module &m)
       .def("AllocatedMemory", &G4Voxelizer::AllocatedMemory)
       .def("GetCountOfVoxels", &G4Voxelizer::GetCountOfVoxels)
       .def("CountVoxels", &G4Voxelizer::CountVoxels, py::arg("boundaries"))
+#if G4VERSION_NUMBER >= 1150
+      .def("GetCandidates", py::overload_cast<std::vector<G4int> &>(&G4Voxelizer::GetCandidates, py::const_),
+           py::arg("curVoxel"))
+      .def("GetCandidates", py::overload_cast<const G4ThreeVector &>(&G4Voxelizer::GetCandidates, py::const_),
+           py::arg("point"))
+#else
       .def("GetCandidates", &G4Voxelizer::GetCandidates, py::arg("curVoxel"))
+#endif
       .def("GetVoxelBoxesSize", &G4Voxelizer::GetVoxelBoxesSize)
       .def("GetVoxelBox", &G4Voxelizer::GetVoxelBox, py::arg("i"))
       .def("GetVoxelBoxCandidates", &G4Voxelizer::GetVoxelBoxCandidates, py::arg("i"))

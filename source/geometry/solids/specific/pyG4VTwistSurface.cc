@@ -11,6 +11,11 @@
 #include <G4VisExtent.hh>
 #include <G4DisplacedSolid.hh>
 
+#include <G4Version.hh>
+#if G4VERSION_NUMBER >= 1150
+#include <G4VTwistSurfaceWorkspace.hh>
+#endif
+
 #include "typecast.hh"
 #include "opaques.hh"
 
@@ -126,6 +131,10 @@ void export_G4VTwistSurface(py::module &m)
       .value("kUninitialized", G4VTwistSurface::kUninitialized)
       .export_values();
 
+#if G4VERSION_NUMBER >= 1150
+   py::class_<G4VTwistSurface::ExactQueryWorkspace>(mG4VTwistSurface, "ExactQueryWorkspace").def(py::init<>());
+#endif
+
    // py::class_<CurrentStatus>(mG4VTwistSurface, "CurrentStatus")
 
    //    .def(py::init<>())
@@ -197,8 +206,27 @@ void export_G4VTwistSurface(py::module &m)
 
       .def("AmIOnLeftSide", &G4VTwistSurface::AmIOnLeftSide, py::arg("me"), py::arg("vec"), py::arg("withTol") = true)
       .def("DistanceToBoundary", &G4VTwistSurface::DistanceToBoundary, py::arg("areacode"), py::arg("xx"), py::arg("p"))
+#if G4VERSION_NUMBER >= 1150
+      .def("DistanceToIn",
+           py::overload_cast<const G4ThreeVector &, const G4ThreeVector &, G4ThreeVector &>(
+              &G4VTwistSurface::DistanceToIn),
+           py::arg("gp"), py::arg("gv"), py::arg("gxxbest"))
+      .def("DistanceToIn",
+           py::overload_cast<const G4ThreeVector &, const G4ThreeVector &, G4ThreeVector &,
+                             G4VTwistSurface::ExactQueryWorkspace &>(&G4VTwistSurface::DistanceToIn),
+           py::arg("gp"), py::arg("gv"), py::arg("gxxbest"), py::arg("workspace"))
+      .def("DistanceToOut",
+           py::overload_cast<const G4ThreeVector &, const G4ThreeVector &, G4ThreeVector &>(
+              &G4VTwistSurface::DistanceToOut),
+           py::arg("gp"), py::arg("gv"), py::arg("gxxbest"))
+      .def("DistanceToOut",
+           py::overload_cast<const G4ThreeVector &, const G4ThreeVector &, G4ThreeVector &,
+                             G4VTwistSurface::ExactQueryWorkspace &>(&G4VTwistSurface::DistanceToOut),
+           py::arg("gp"), py::arg("gv"), py::arg("gxxbest"), py::arg("workspace"))
+#else
       .def("DistanceToIn", &G4VTwistSurface::DistanceToIn, py::arg("gp"), py::arg("gv"), py::arg("gxxbest"))
       .def("DistanceToOut", &G4VTwistSurface::DistanceToOut, py::arg("gp"), py::arg("gv"), py::arg("gxxbest"))
+#endif
       .def("DistanceTo", &G4VTwistSurface::DistanceTo, py::arg("gp"), py::arg("gxx"))
       .def("DistanceToSurface",
            py::overload_cast<const G4ThreeVector &, const G4ThreeVector &, G4ThreeVector *, G4double *, G4int *,

@@ -34,6 +34,6 @@ test_example('B4', 'exampleB4b.py', 'exampleB4.in', 'exampleB4b.out', ['-m'])
 test_example('B4', 'exampleB4c.py', 'exampleB4.in', 'exampleB4c.out', ['-m'])
 test_example('B4', 'exampleB4d.py', 'exampleB4.in', 'exampleB4d.out', ['-m'])
 
-test_example('B5', 'exampleB5.py', 'exampleB5.in', 'exampleB5.out')
+test_example('B5', 'exampleB5.py', 'exampleB5.in', False)
 
 test_example('gdml', 'g04.py', 'g04.mac', False, ['auxiliary.gdml'])

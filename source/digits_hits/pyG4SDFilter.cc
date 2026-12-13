@@ -10,6 +10,8 @@
 #include <G4Step.hh>
 #include <G4ParticleDefinition.hh>
 
+#include <G4Version.hh>
+
 #include "typecast.hh"
 #include "opaques.hh"
 
@@ -44,7 +46,11 @@ void export_G4SDFilter(py::module &m)
 
       .def("Accept", &G4SDParticleFilter::Accept)
       .def("add", &G4SDParticleFilter::add, py::arg("particleName"))
-      .def("addIon", &G4SDParticleFilter::addIon, py::arg("Z"), py::arg("A"))
+#if G4VERSION_NUMBER >= 1150
+      .def("addIon", py::overload_cast<G4int, G4int, G4double, char>(&G4SDParticleFilter::addIon), py::arg("Z"),
+           py::arg("A"), py::arg("E"), py::arg("flb"))
+#endif
+      .def("addIon", py::overload_cast<G4int, G4int>(&G4SDParticleFilter::addIon), py::arg("Z"), py::arg("A"))
       .def("show", &G4SDParticleFilter::show);
 
    py::class_<G4SDParticleWithEnergyFilter, G4VSDFilter, py::nodelete>(m, "G4SDParticleWithEnergyFilter")

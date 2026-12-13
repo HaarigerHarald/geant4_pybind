@@ -41,8 +41,6 @@ void export_modG4materials(py::module &m)
    EXPORT_G4HEADER(G4IonisParamMat, m);
    EXPORT_G4HEADER(G4IonStoppingData, m);
    EXPORT_G4HEADER(G4Isotope, m);
-   EXPORT_G4HEADER(G4LatticeLogical, m);
-   EXPORT_G4HEADER(G4LatticePhysical, m);
    EXPORT_G4HEADER(G4MaterialPropertiesIndex, m);
    EXPORT_G4HEADER(G4MaterialPropertiesTable, m);
    EXPORT_G4HEADER(G4MaterialTable, m);

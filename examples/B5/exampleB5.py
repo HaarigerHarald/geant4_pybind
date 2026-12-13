@@ -433,8 +433,8 @@ class B5DriftChamberHit(G4VHit):
                 G4AttValue("Pos", G4BestUnit(self.fWorldPos, "Length"), "")]
 
     def Print(self):
-        print("  Layer[", self.fLayerID, "] : time", self.fTime/ns,
-              "(nsec) --- local (x,y)", self.fLocalPos.x, ",", self.fLocalPos.y)
+        print(f"  Layer[{self.fLayerID}] : time {self.fTime/ns:g} (nsec) --- local (x,y) "
+              f"{self.fLocalPos.x:g}, {self.fLocalPos.y:g}")
 
 
 class B5DriftChamberSD(G4VSensitiveDetector):
@@ -533,7 +533,7 @@ class B5EmCalorimeterHit(G4VHit):
         return values
 
     def Print(self):
-        print("  Cell[", self.fCellID, "]", self.fEdep/MeV, "(MeV)")
+        print(f"  Cell[{self.fCellID}] {self.fEdep/MeV:g} (MeV)")
 
 
 class B5EmCalorimeterSD(G4VSensitiveDetector):
@@ -621,7 +621,9 @@ class B5HadCalorimeterHit(G4VHit):
                 G4AttValue("Pos", G4BestUnit(self.fPos, "Length"), "")]
 
     def Print(self):
-        print("  Cell[", self.fRowID, ",", self.fColumnID, "]", self.fEdep/MeV, "(MeV)", self.fPos)
+        pos = self.fPos
+        print(f"  Cell[{self.fRowID}, {self.fColumnID}] {self.fEdep/MeV:g} (MeV) "
+              f"({pos.x:g},{pos.y:g},{pos.z:g})")
 
 
 class B5HadCalorimeterSD(G4VSensitiveDetector):
@@ -718,7 +720,7 @@ class B5HodoscopeHit(G4VHit):
         return values
 
     def Print(self):
-        print("  Hodoscope[", self.fId, "]", self.fTime/ns, "(nsec)")
+        print(f"  Hodoscope[{self.fId}] {self.fTime/ns:g} (nsec)")
 
 
 class B5HodoscopeSD(G4VSensitiveDetector):
@@ -983,8 +985,11 @@ class B5EventAction(G4UserEventAction):
             return
 
         primary = event.GetPrimaryVertex(0).GetPrimary(0)
-        print(">>> Event", event.GetEventID(), ">>> Simulation truth :", primary.GetG4code().GetParticleName(),
-              primary.GetMomentum())
+        print()
+        momentum = primary.GetMomentum()
+        print(f">>> Event {event.GetEventID()} >>> Simulation truth : "
+              f"{primary.GetG4code().GetParticleName()} "
+              f"({momentum.x:g},{momentum.y:g},{momentum.z:g})")
 
         # Hodoscopes
         for iDet in range(2):
@@ -1011,8 +1016,8 @@ class B5EventAction(G4UserEventAction):
         # Calorimeters
         calName = ["EM", "Hadron"]
         for iDet in range(2):
-            print(calName[iDet], "Calorimeter has", totalCalHit[iDet],
-                  "hits.", "Total Edep is", totalCalEdep[iDet]/MeV, "(MeV)")
+            print(f"{calName[iDet]} Calorimeter has {totalCalHit[iDet]} hits. "
+                  f"Total Edep is {totalCalEdep[iDet]/MeV:g} (MeV)")
 
 
 class B5RunAction(G4UserRunAction):

@@ -23,7 +23,7 @@ namespace py = pybind11;
 
 void export_G4VisManager(py::module &m)
 {
-   py::class_<G4VisManager, G4VVisManager> vismanager(m, "G4VisManager", "visualization manager");
+   py::class_<G4VisManager, G4VVisManager, py::nodelete> vismanager(m, "G4VisManager", "visualization manager");
 
    py::enum_<G4VisManager::Verbosity>(vismanager, "Verbosity")
       .value("quiet", G4VisManager::quiet)

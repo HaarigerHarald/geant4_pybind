@@ -1,11 +1,21 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 
+#include <G4Version.hh>
+
+#if G4VERSION_NUMBER >= 1150
+#include <tools/histo/h1d.hh>
+#include <tools/histo/h2d.hh>
+#include <tools/histo/h3d.hh>
+#include <tools/histo/p1d.hh>
+#include <tools/histo/p2d.hh>
+#else
 #include <tools/histo/h1d>
 #include <tools/histo/h2d>
 #include <tools/histo/h3d>
 #include <tools/histo/p1d>
 #include <tools/histo/p2d>
+#endif
 
 #include "typecast.hh"
 #include "opaques.hh"
