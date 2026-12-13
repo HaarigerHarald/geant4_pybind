@@ -107,7 +107,7 @@ setup(
     name="geant4_pybind",
     version="0.1.4",
     author="Benjamin H.",
-    author_email="haarigerharald@gmx.at",
+    author_email="haarigerharald@qby.at",
     description="Alternative python bindings for Geant4 via pybind11",
     long_description=long_desc,
     long_description_content_type="text/markdown",
