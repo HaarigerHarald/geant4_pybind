@@ -966,10 +966,10 @@ Using Root
 
  ----> print histograms statistic for the entire run 
 
- EAbs : mean = 277.548 MeV rms = 0 eV 
- EGap : mean = 10.3396 MeV rms = 0 eV 
- LAbs : mean = 19.9191 cm  rms = 0 fm 
- LGap : mean = 4.76384 cm  rms = 0 fm 
+ EAbs : mean = 277.548 MeV
+ EGap : mean = 10.3396 MeV
+ LAbs : mean = 19.9191 cm 
+ LGap : mean = 4.76384 cm 
 ... write file : B4.root - done
 ... close file : B4.root - done
      Transportation,   GammaGeneralProc,                msc,              eIoni
@@ -1038,10 +1038,10 @@ Using Root
 
  ----> print histograms statistic for the entire run 
 
- EAbs : mean = 280.405 MeV rms = 0 eV 
- EGap : mean = 15.8204 MeV rms = 0 eV 
- LAbs : mean = 19.8653 cm  rms = 0 fm 
- LGap : mean = 7.84531 cm  rms = 0 fm 
+ EAbs : mean = 280.405 MeV
+ EGap : mean = 15.8204 MeV
+ LAbs : mean = 19.8653 cm 
+ LGap : mean = 7.84531 cm 
 ... write file : B4.root - done
 ... close file : B4.root - done
 ### Run 2 starts.
@@ -1056,10 +1056,10 @@ Using Root
 
  ----> print histograms statistic for the entire run 
 
- EAbs : mean = 0 eV  rms = 0 eV 
- EGap : mean = 0 eV  rms = 0 eV 
- LAbs : mean = 32.5487 cm  rms = 0 fm 
- LGap : mean = 17.8779 cm  rms = 0 fm 
+ EAbs : mean = 0 eV 
+ EGap : mean = 0 eV 
+ LAbs : mean = 32.5487 cm 
+ LGap : mean = 17.8779 cm 
 ... write file : B4.root - done
 ... close file : B4.root - done
 Graphics systems deleted.

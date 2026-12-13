@@ -359,17 +359,10 @@ class B4RunAction(G4UserRunAction):
             else:
                 print("for the local thread \n")
 
-            print(f" EAbs : mean = {format(G4BestUnit(analysisManager.GetH1(0).mean(), 'Energy'), '.6g')}"
-                  f" rms = {format(G4BestUnit(analysisManager.GetH1(0).rms(), 'Energy'), '.6g')}")
-
-            print(f" EGap : mean = {format(G4BestUnit(analysisManager.GetH1(1).mean(), 'Energy'), '.6g')}"
-                  f" rms = {format(G4BestUnit(analysisManager.GetH1(1).rms(), 'Energy'), '.6g')}")
-
-            print(f" LAbs : mean = {format(G4BestUnit(analysisManager.GetH1(2).mean(), 'Length'), '.6g')}"
-                  f" rms = {format(G4BestUnit(analysisManager.GetH1(2).rms(), 'Length'), '.6g')}")
-
-            print(f" LGap : mean = {format(G4BestUnit(analysisManager.GetH1(3).mean(), 'Length'), '.6g')}"
-                  f" rms = {format(G4BestUnit(analysisManager.GetH1(3).rms(), 'Length'), '.6g')}")
+            print(f" EAbs : mean = {format(G4BestUnit(analysisManager.GetH1(0).mean(), 'Energy'), '.6g')}")
+            print(f" EGap : mean = {format(G4BestUnit(analysisManager.GetH1(1).mean(), 'Energy'), '.6g')}")
+            print(f" LAbs : mean = {format(G4BestUnit(analysisManager.GetH1(2).mean(), 'Length'), '.6g')}")
+            print(f" LGap : mean = {format(G4BestUnit(analysisManager.GetH1(3).mean(), 'Length'), '.6g')}")
 
         # save histograms & ntuple
         analysisManager.Write()
